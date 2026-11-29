@@ -15,7 +15,10 @@ struct SaveClipboardIntent: AppIntent {
             return .result(dialog: "剪贴板里没有文字")
         }
         let added = HistoryStore.shared.add(text: trimmed)
-        return .result(dialog: added ? "已保存到复制历史" : "这条已经在历史里了")
+        if added {
+            return .result(dialog: "已保存到复制历史")
+        }
+        return .result(dialog: "这条已经在历史里了")
     }
 }
 
